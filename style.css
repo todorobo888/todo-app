@@ -121,3 +121,16 @@ h1 {
 .empty-message.hidden {
   display: none;
 }
+
+/* Count of tasks not yet done */
+.task-counter {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.task-counter.hidden {
+  display: none;
+}

@@ -4,6 +4,7 @@ const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
 const emptyMessage = document.getElementById("empty-message");
+const counter = document.getElementById("task-counter");
 
 let tasks = loadTasks();
 
@@ -55,6 +56,14 @@ function render() {
   });
 
   emptyMessage.classList.toggle("hidden", tasks.length > 0);
+  renderCounter();
+}
+
+// Shows how many tasks are not done yet. Hidden when the list is empty.
+function renderCounter() {
+  const left = tasks.filter(function (t) { return !t.done; }).length;
+  counter.textContent = left === 1 ? "1 task left" : left + " tasks left";
+  counter.classList.toggle("hidden", tasks.length === 0);
 }
 
 // Adds a new task to the list.
