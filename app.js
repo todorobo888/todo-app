@@ -107,3 +107,49 @@ form.addEventListener("submit", function (event) {
 });
 
 render();
+
+// ---------- Light / dark mode ----------
+
+const THEME_KEY = "todo-app-theme";
+const themeButton = document.getElementById("theme-toggle");
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+// Returns true if the page is showing dark mode right now.
+function isDark() {
+  const chosen = document.documentElement.dataset.theme;
+  if (chosen) {
+    return chosen === "dark";
+  }
+  return darkQuery.matches;
+}
+
+// Shows a moon in light mode and a sun in dark mode, so the button shows where a click takes you.
+function updateThemeButton() {
+  const dark = isDark();
+  themeButton.textContent = dark ? "☀" : "☾";
+  themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+
+// Applies the theme saved in the browser, if there is one. Otherwise the device setting is used.
+function loadTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === "light" || saved === "dark") {
+    document.documentElement.dataset.theme = saved;
+  }
+  updateThemeButton();
+}
+
+// Switches between light and dark, and saves the choice in the browser.
+function toggleTheme() {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem(THEME_KEY, next);
+  updateThemeButton();
+}
+
+themeButton.addEventListener("click", toggleTheme);
+
+// If the visitor hasn't picked a theme, keep the button right when the device setting changes.
+darkQuery.addEventListener("change", updateThemeButton);
+
+loadTheme();
