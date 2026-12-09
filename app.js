@@ -66,9 +66,14 @@ function renderCounter() {
   counter.classList.toggle("hidden", tasks.length === 0);
 }
 
+// Returns an ID no other task has: one more than the biggest ID in the list.
+function nextId() {
+  return tasks.reduce(function (max, t) { return Math.max(max, Number(t.id) || 0); }, 0) + 1;
+}
+
 // Adds a new task to the list.
 function addTask(text) {
-  tasks.push({ id: Date.now(), text: text, done: false });
+  tasks.push({ id: nextId(), text: text, done: false });
   saveTasks();
   render();
 }
